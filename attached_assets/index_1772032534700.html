@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة البلاغات الإنسانية - إرسال بلاغ</title>
+    <!-- Font Awesome من CDN (يمكنك تحميلها محلياً لاحقاً) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #1e293b;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .status-bar {
+            background: rgba(0, 0, 0, 0.85);
+            color: white;
+            padding: 0.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .status-bar .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+        }
+
+        .status-bar .flex {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .connection-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #10b981;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        #app {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            min-height: calc(100vh - 50px);
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 650px;
+            width: 100%;
+            padding: 2.5rem;
+            position: relative;
+        }
+
+        .main-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px 16px 0 0;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-subtitle {
+            color: #64748b;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .start-box {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            color: white;
+            text-align: center;
+        }
+
+        .start-box h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .start-box p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #3b82f6;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #1e293b;
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            border-color: #3b82f6;
+            color: #3b82f6;
+        }
+
+        .trust-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+            border: 2px dashed #60a5fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .trust-icon {
+            font-size: 2.5rem;
+            color: #60a5fa;
+        }
+
+        .trust-items { flex: 1; }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+        }
+
+        .trust-item i { color: #10b981; }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 0.75rem;
+            border-right: 4px solid;
+        }
+
+        .alert-info {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: #3b82f6;
+            color: #1e40af;
+        }
+
+        .alert i { font-size: 1.25rem; }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.4s ease;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+            padding: 0 20px;
+        }
+
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 40px;
+            right: 40px;
+            height: 3px;
+            background: #e2e8f0;
+            z-index: 0;
+        }
+
+        .step {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #64748b;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        .step.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: #667eea;
+            color: white;
+            transform: scale(1.15);
+        }
+
+        .step.completed {
+            background: #10b981;
+            border-color: #10b981;
+            color: white;
+        }
+
+        .button-choices {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .choice-btn {
+            padding: 1.25rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .choice-btn:hover {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.05);
+            transform: translateY(-3px);
+        }
+
+        .choice-btn.selected {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.1);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        .choice-icon {
+            font-size: 1.8rem;
+            color: #3b82f6;
+        }
+
+        .choice-title {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+
+        .optional-tag {
+            color: #10b981;
+            font-size: 0.875rem;
+            font-weight: normal;
+        }
+
+        .required { color: #ef4444; }
+
+        .form-control {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-group .btn { flex: 1; }
+
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .loading-overlay.hidden { display: none; }
+
+        .loading-spinner {
+            text-align: center;
+            background: white;
+            padding: 2rem 3rem;
+            border-radius: 12px;
+        }
+
+        .success-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #10b981, #059669);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+        }
+
+        .success-icon i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .org-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .org-link a {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .org-link a:hover {
+            color: #2563eb;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 640px) {
+            .main-card {
+                padding: 1.5rem;
+                margin: 0.5rem;
+            }
+            .button-choices { grid-template-columns: 1fr; }
+            .btn-group { flex-direction: column-reverse; }
+        }
+
+        .text-center { text-align: center; }
+        .mt-4 { margin-top: 1rem; }
+        .mt-6 { margin-top: 1.5rem; }
+        .text-sm { font-size: 0.875rem; }
+        .text-gray-500 { color: #64748b; }
+        .text-blue-500 { color: #3b82f6; }
+    </style>
+</head>
+<body>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+        <div class="container">
+            <div class="flex">
+                <i class="fas fa-shield-alt" style="color: #10b981;"></i>
+                <span>مشفّر وآمن</span>
+            </div>
+            <div class="flex" id="connectionStatus">
+                <div class="connection-indicator"></div>
+                <span>متصل</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin" style="font-size: 3rem; color: #3b82f6;"></i>
+            <p style="margin-top: 1rem; color: #64748b; font-weight: 600;">جاري الإرسال...</p>
+        </div>
+    </div>
+
+    <script>
+        // =====================
+        // البيانات
+        // =====================
+        const categories = {
+            "صحة": {
+                icon: "fa-heart-pulse",
+                problems: [
+                    "نقص الأدوية الأساسية (مسكنات، مضادات حيوية)",
+                    "انقطاع علاج الأمراض المزمنة (سكر، ضغط، ربو)",
+                    "إصابات تحتاج رعاية أولية ولا يوجد طبيب",
+                    "انتشار أعراض إسهال وتقيؤ بين الأطفال",
+                    "التهابات تنفسية بسبب البرد والرطوبة",
+                    "أمراض جلدية بسبب سوء النظافة والازدحام",
+                    "أخرى (مشكلة صحية غير مذكورة)"
+                ]
+            },
+            "مياه وصرف صحي": {
+                icon: "fa-droplet",
+                problems: [
+                    "عدم توفر مياه صالحة للشرب بشكل منتظم",
+                    "مياه ملوثة أو غير صالحة للاستخدام",
+                    "اختلاط مياه الصرف مع مياه الأمطار",
+                    "تجمع مياه عادمة قرب أماكن السكن",
+                    "عدم توفر مراحيض كافية أو صالحة",
+                    "نقص مواد النظافة",
+                    "أخرى (مشكلة مياه أو صرف صحي)"
+                ]
+            },
+            "غذاء وتغذية": {
+                icon: "fa-bowl-food",
+                problems: [
+                    "عدم توفر وجبات غذائية كافية",
+                    "سوء تغذية الأطفال والحوامل",
+                    "نقص حليب الأطفال",
+                    "عدم توفر أدوات طبخ",
+                    "عدم توفر نقاط لتوزيع او بيع الخبز",
+                    "أخرى (مشكلة غذائية أو تغذية)"
+                ]
+            },
+            "مأوى وخيم": {
+                icon: "fa-house-chimney-crack",
+                problems: [
+                    "تلف الخيمة بسبب الأمطار أو الرياح",
+                    "تسرّب المياه داخل الخيمة",
+                    "عدم توفر أغطية أو فرش",
+                    "عدم عزل الخيمة عن البرد",
+                    "اكتظاظ شديد داخل الخيام",
+                    "موقع الخيمة غير آمن أو معرض للغرق",
+                    "أخرى (مشكلة مأوى أو خيم)"
+                ]
+            },
+            "الشتاء والتدفئة": {
+                icon: "fa-temperature-low",
+                problems: [
+                    "عدم توفر ملابس شتوية كافية",
+                    "التعرض للبرد الشديد خاصة للأطفال",
+                    "أمراض ناتجة عن البرد والرطوبة",
+                    "الحاجة لمستلزمات شتوية (أغطية، مدافئ)",
+                    "أخرى (مشكلة متعلقة بالشتاء أو التدفئة)"
+                ]
+            },
+            "الوصول للخدمات الطبية": {
+                icon: "fa-truck-medical",
+                problems: [
+                    "إغلاق أو توقف مركز صحي قريب",
+                    "صعوبة الوصول للمستشفى بسبب الطرق او الطقس",
+                    "نقص سيارات الإسعاف",
+                    "تأخر الاستجابة للحالات الطارئة",
+                    "عدم توفر طواقم طبية كافية",
+                    "عدم توفر نقاط طبية و إسعاف أولي",
+                    "أخرى (مشكلة في الوصول للخدمات الطبية)"
+                ]
+            },
+            "لا أعرف / أخرى": {
+                icon: "fa-circle-question",
+                problems: [
+                    "عدة مشاكل في نفس الوقت",
+                    "لا أستطيع تحديد المشكلة"
+                ]
+            }
+        };
+
+        const areas = ["شمال غزة", "غزة المدينة", "الوسطى", "خانيونس و رفح"];
+
+        const subAreas = {
+            "شمال غزة": ["جباليا", "بيت حانون", "بيت لاهيا", "مخيم جباليا"],
+            "غزة المدينة": ["غزة المدينة", "الشجاعية", "الزيتون", "الرمال", "التفاح", "الشيخ رضوان"],
+            "الوسطى": ["دير البلح", "النصيرات", "المغازي", "البريج"],
+            "خانيونس و رفح": ["المواصي", "بني سهيلا", "القرارة", "خزاعة", "رفح الغربية", "رفح الشرقية", "تل السلطان"]
+        };
+
+        // =====================
+        // حالة التطبيق
+        // =====================
+        let appState = {
+            currentStep: 1,
+            totalSteps: 4,
+            formData: {
+                category: '',
+                subProblem: '',
+                area: '',
+                specificLocation: '',
+                details: '',
+                fullName: '',
+                idNumber: '',
+                phone: ''
+            }
+        };
+
+        // =====================
+        // الصفحة الرئيسية
+        // =====================
+        function renderReassurance() {
+            const submissions = JSON.parse(localStorage.getItem('submissions') || '[]');
+
+            document.getElementById('app').innerHTML = `
+                <div class="main-card">
+                    <div class="page-title">
+                        <i class="fas fa-heart" style="color: #ef4444;"></i>
+                        منصة البلاغات الإنسانية
+                    </div>
+                    <p class="page-subtitle">شاركنا احتياجاتك وسنساعدك</p>
+
+                    <div class="start-box">
+                        <h3>
+                            <i class="fas fa-hand-point-down"></i>
+                            ابدأ بإرسال بلاغك
+                        </h3>
+                        <p><strong>سريع وآمن</strong> - لن يستغرق أكثر من دقيقتين</p>
+                        <button onclick="startForm()" class="btn btn-primary">
+                            <i class="fas fa-edit"></i>
+                            إرسال بلاغ جديد
+                        </button>
+                    </div>
+
+                    <div class="trust-card">
+                        <div class="trust-icon"><i class="fas fa-shield-check"></i></div>
+                        <div class="trust-items">
+                            <div class="trust-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>بياناتك محمية ومشفرة</span>
+                            </div>
+                            <div class="trust-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>وصول مباشر للمنظمات الإنسانية</span>
+                            </div>
+                            <div class="trust-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>متابعة فورية للحالات العاجلة</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <strong>كيف تعمل المنصة؟</strong><br>
+                            نجمع البلاغات ونحللها ذكياً ثم نرسلها للجهات المختصة حسب الأولوية
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-6 text-sm text-gray-500">
+                        <i class="fas fa-users"></i>
+                        <strong>${submissions.length}</strong> بلاغ تم إرساله بنجاح
+                    </div>
+
+                    <div class="org-link">
+                        <a href="login.html">
+                            <i class="fas fa-building"></i>
+                            دخول المنظمات الإنسانية
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+
+        function startForm() {
+            appState.currentStep = 1;
+            appState.formData = {
+                category: '',
+                subProblem: '',
+                area: '',
+                specificLocation: '',
+                details: '',
+                fullName: '',
+                idNumber: '',
+                phone: ''
+            };
+            renderForm();
+        }
+
+        // =====================
+        // نموذج الخطوات
+        // =====================
+        function renderForm() {
+            const progress = (appState.currentStep / appState.totalSteps) * 100;
+            let stepContent = '';
+
+            switch (appState.currentStep) {
+                case 1: stepContent = renderStep1(); break;
+                case 2: stepContent = renderStep2(); break;
+                case 3: stepContent = renderStep3(); break;
+                case 4: stepContent = renderStep4(); break;
+            }
+
+            document.getElementById('app').innerHTML = `
+                <div class="main-card">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${progress}%"></div>
+                    </div>
+
+                    <div class="step-indicator">
+                        ${[1, 2, 3, 4].map(num => `
+                            <div class="step ${num < appState.currentStep ? 'completed' : ''} ${num === appState.currentStep ? 'active' : ''}">
+                                ${num < appState.currentStep ? '<i class="fas fa-check"></i>' : num}
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    ${stepContent}
+
+                    <div class="btn-group">
+                        ${appState.currentStep > 1 ? `
+                            <button onclick="previousStep()" class="btn btn-secondary">
+                                <i class="fas fa-arrow-right"></i> السابق
+                            </button>
+                        ` : ''}
+
+                        ${appState.currentStep < 4 ? `
+                            <button onclick="nextStep()" class="btn btn-primary">
+                                التالي <i class="fas fa-arrow-left"></i>
+                            </button>
+                        ` : `
+                            <button onclick="submitForm()" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i> إرسال البلاغ
+                            </button>
+                        `}
+                    </div>
+                </div>
+            `;
+        }
+
+        // الخطوة 1: اختيار الفئة
+        function renderStep1() {
+            return `
+                <h3 style="font-size:1.3rem;font-weight:bold;margin-bottom:1.5rem;color:#1e293b;">
+                    <i class="fas fa-list-check" style="color:#3b82f6;"></i>
+                    اختر نوع الاحتياج
+                </h3>
+                <div class="button-choices">
+                    ${Object.keys(categories).map(cat => `
+                        <div class="choice-btn ${appState.formData.category === cat ? 'selected' : ''}"
+                            onclick="selectCategory('${cat}')">
+                            <div class="choice-icon"><i class="fas ${categories[cat].icon}"></i></div>
+                            <div><span class="choice-title">${cat}</span></div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function selectCategory(category) {
+            appState.formData.category = category;
+            appState.currentStep = 2;
+            renderForm();
+        }
+
+        // الخطوة 2: تفاصيل المشكلة
+        function renderStep2() {
+            const problems = categories[appState.formData.category]?.problems || [];
+            return `
+                <h3 style="font-size:1.3rem;font-weight:bold;margin-bottom:1rem;color:#1e293b;">
+                    <i class="fas fa-clipboard-question" style="color:#3b82f6;"></i>
+                    صف احتياجك بالتفصيل
+                </h3>
+                <div class="alert alert-info" style="margin-bottom:1.5rem;">
+                    <i class="fas fa-tag"></i>
+                    <span>الفئة: <strong>${appState.formData.category}</strong></span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">ما هي المشكلة بالتحديد؟ <span class="required">*</span></label>
+                    <select class="form-control" id="subProblemSelect" onchange="selectSubProblem(this.value)">
+                        <option value="">-- اختر المشكلة --</option>
+                        ${problems.map(p => `
+                            <option value="${p}" ${appState.formData.subProblem === p ? 'selected' : ''}>${p}</option>
+                        `).join('')}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">
+                        تفاصيل إضافية <span class="optional-tag">(اختياري)</span>
+                    </label>
+                    <textarea class="form-control" placeholder="اشرح الموقف بالتفصيل..."
+                        oninput="appState.formData.details = this.value">${appState.formData.details}</textarea>
+                    <small style="display:block;margin-top:0.5rem;color:#64748b;">
+                        <i class="fas fa-lightbulb"></i>
+                        كلما كانت التفاصيل أوضح، كانت المساعدة أسرع
+                    </small>
+                </div>
+            `;
+        }
+
+        function selectSubProblem(value) {
+            appState.formData.subProblem = value;
+        }
+
+        // الخطوة 3: المنطقة
+        function renderStep3() {
+            return `
+                <h3 style="font-size:1.3rem;font-weight:bold;margin-bottom:1.5rem;color:#1e293b;">
+                    <i class="fas fa-map-marker-alt" style="color:#3b82f6;"></i>
+                    أين أنت؟
+                </h3>
+                <div class="button-choices">
+                    ${areas.map(area => `
+                        <div class="choice-btn ${appState.formData.area === area ? 'selected' : ''}"
+                            onclick="selectArea('${area}')">
+                            <div class="choice-icon"><i class="fas fa-location-dot"></i></div>
+                            <div><span class="choice-title">${area}</span></div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function selectArea(area) {
+            appState.formData.area = area;
+            appState.currentStep = 4;
+            renderForm();
+        }
+
+        // الخطوة 4: المعلومات الاختيارية
+        function renderStep4() {
+            const selectedArea = appState.formData.area;
+            const locations = subAreas[selectedArea] || [];
+            return `
+                <h3 style="font-size:1.3rem;font-weight:bold;margin-bottom:1rem;color:#1e293b;">
+                    <i class="fas fa-user-shield" style="color:#3b82f6;"></i>
+                    معلومات اختيارية
+                </h3>
+                <div class="alert alert-info" style="margin-bottom:1.5rem;">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <strong>تماماً اختياري!</strong><br>
+                        يمكنك تخطي هذا القسم. نضعه فقط لو أردت أن تتواصل معك الجهات للمتابعة.
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">الاسم الرباعي <span class="optional-tag">(اختياري)</span>:</label>
+                    <input type="text" class="form-control" placeholder="الاسم كامل"
+                        value="${appState.formData.fullName}" oninput="appState.formData.fullName = this.value">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">رقم الهاتف <span class="optional-tag">(اختياري)</span>:</label>
+                    <input type="tel" class="form-control" placeholder="مثال: 0591234567"
+                        value="${appState.formData.phone}" oninput="appState.formData.phone = this.value">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">رقم الهوية <span class="optional-tag">(اختياري)</span>:</label>
+                    <input type="text" class="form-control" placeholder="مثال: 987654321"
+                        value="${appState.formData.idNumber}" oninput="appState.formData.idNumber = this.value">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">الموقع الدقيق <span class="optional-tag">(اختياري)</span>:</label>
+                    <select class="form-control" onchange="appState.formData.specificLocation = this.value">
+                        <option value="">-- اختر الموقع الدقيق --</option>
+                        ${locations.map(loc => `
+                            <option value="${loc}" ${appState.formData.specificLocation === loc ? 'selected' : ''}>${loc}</option>
+                        `).join('')}
+                    </select>
+                    <small style="display:block;margin-top:0.5rem;color:#64748b;">
+                        <i class="fas fa-map-pin"></i>
+                        المنطقة المختارة: <strong>${selectedArea}</strong>
+                    </small>
+                </div>
+            `;
+        }
+
+        // =====================
+        // التنقل بين الخطوات
+        // =====================
+        function nextStep() {
+            if (appState.currentStep === 2) {
+                if (!appState.formData.subProblem) {
+                    alert('⚠️ الرجاء اختيار المشكلة');
+                    return;
+                }
+            }
+            appState.currentStep++;
+            renderForm();
+        }
+
+        function previousStep() {
+            appState.currentStep--;
+            renderForm();
+        }
+
+        // =====================
+        // الإرسال - يحفظ في localStorage فقط
+        // =====================
+        async function submitForm() {
+            const overlay = document.getElementById('loadingOverlay');
+            overlay.classList.remove('hidden');
+
+            try {
+                let fullLocation = appState.formData.area;
+                if (appState.formData.specificLocation) {
+                    fullLocation += ' - ' + appState.formData.specificLocation;
+                }
+
+                const submission = {
+                    id: Date.now(),
+                    date: new Date().toISOString(),
+                    title: appState.formData.subProblem,
+                    description: appState.formData.details || '',
+                    category: appState.formData.category,
+                    severity_level: 3,
+                    location: fullLocation,
+                    phone: appState.formData.phone || null,
+                    full_name: appState.formData.fullName || null,
+                    id_number: appState.formData.idNumber || null,
+                    status: 'pending'
+                };
+
+                // حفظ في localStorage
+                const submissions = JSON.parse(localStorage.getItem('submissions') || '[]');
+                submissions.push(submission);
+                localStorage.setItem('submissions', JSON.stringify(submissions));
+
+                // محاكاة تأخير الإرسال
+                await new Promise(resolve => setTimeout(resolve, 1200));
+
+                overlay.classList.add('hidden');
+                showSuccess();
+
+            } catch (error) {
+                overlay.classList.add('hidden');
+                alert('حدث خطأ أثناء الحفظ. حاول مرة أخرى.');
+                console.error(error);
+            }
+        }
+
+        // =====================
+        // شاشة النجاح
+        // =====================
+        function showSuccess() {
+            document.getElementById('app').innerHTML = `
+                <div class="main-card" style="text-align:center;">
+                    <div class="success-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h2 style="font-size:1.8rem;font-weight:bold;color:#10b981;margin-bottom:1rem;">
+                        تم إرسال بلاغك بنجاح!
+                    </h2>
+                    <p style="color:#64748b;font-size:1.1rem;margin-bottom:2rem;">
+                        شكراً لك. سيتم مراجعة بلاغك وإرساله للجهات المختصة في أقرب وقت.
+                    </p>
+                    <button onclick="renderReassurance()" class="btn btn-primary" style="background:linear-gradient(135deg,#667eea,#764ba2);color:white;max-width:300px;margin:0 auto;">
+                        <i class="fas fa-home"></i>
+                        العودة للصفحة الرئيسية
+                    </button>
+                </div>
+            `;
+        }
+
+        // =====================
+        // تشغيل التطبيق
+        // =====================
+        renderReassurance();
+    </script>
+</body>
+</html>

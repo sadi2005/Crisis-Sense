@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز القيادة الإنساني - AI Powered</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', 'Tajawal', sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .logo-text h1 {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.2rem;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            opacity: 0.9;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .user-info {
+            background: rgba(255,255,255,0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .user-org {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .user-name {
+            font-size: 0.75rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            padding: 0.625rem 1.25rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            white-space: nowrap;
+        }
+
+        .btn-white {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-white:hover {
+            background: #f8f9fa;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-danger:hover {
+            background: #ef4444;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: currentColor;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .stat-info h3 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-info p {
+            color: #64748b;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            opacity: 0.15;
+        }
+
+        .stat-card.blue { color: #3b82f6; }
+        .stat-card.red { color: #ef4444; }
+        .stat-card.purple { color: #8b5cf6; }
+        .stat-card.green { color: #10b981; }
+        .stat-card.orange { color: #f59e0b; }
+
+        /* AI Section */
+        .ai-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+            border: 2px solid #e0e7ff;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #1e293b;
+        }
+
+        .ai-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.35rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .ai-loading {
+            text-align: center;
+            padding: 3rem;
+            color: #64748b;
+        }
+
+        .ai-loading i {
+            font-size: 3rem;
+            color: #667eea;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Crisis Alert */
+        .crisis-alert {
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+            border: 2px solid #fca5a5;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+        }
+
+        .crisis-alert-icon {
+            font-size: 2rem;
+            color: #dc2626;
+            animation: pulse-alert 2s infinite;
+        }
+
+        @keyframes pulse-alert {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .crisis-alert-content h4 {
+            color: #dc2626;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .crisis-alert-content p {
+            color: #991b1b;
+            line-height: 1.6;
+        }
+
+        /* Insight Card */
+        .insight-card {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+            border: 2px solid #dbeafe;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .insight-card h4 {
+            color: #3b82f6;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .insight-card p {
+            color: #475569;
+            line-height: 1.8;
+            margin-bottom: 0.75rem;
+        }
+
+        .insight-card ul {
+            margin: 1rem 0;
+            padding-right: 1.5rem;
+        }
+
+        .insight-card li {
+            color: #475569;
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        /* Cluster Group */
+        .clusters-container {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .cluster-group {
+            background: white;
+            border-right: 4px solid;
+            padding: 1.25rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .cluster-group:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .cluster-group.critical { 
+            border-color: #dc2626; 
+            background: linear-gradient(to left, #fef2f2, white);
+        }
+        .cluster-group.high { 
+            border-color: #f97316; 
+            background: linear-gradient(to left, #fff7ed, white);
+        }
+        .cluster-group.medium { 
+            border-color: #f59e0b; 
+            background: linear-gradient(to left, #fffbeb, white);
+        }
+        .cluster-group.low { 
+            border-color: #10b981; 
+            background: linear-gradient(to left, #f0fdf4, white);
+        }
+
+        .cluster-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+            gap: 1rem;
+        }
+
+        .cluster-title {
+            font-weight: bold;
+            color: #1e293b;
+            font-size: 1.1rem;
+            flex: 1;
+        }
+
+        .cluster-stats {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.875rem;
+            color: #64748b;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .cluster-stats span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .cluster-summary {
+            font-size: 0.9rem;
+            color: #475569;
+            padding: 1rem;
+            background: rgba(255,255,255,0.7);
+            border-radius: 8px;
+            line-height: 1.6;
+            border-right: 3px solid currentColor;
+        }
+
+        .cluster-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 0.4rem 0.9rem;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .badge-critical { background: #dc2626; color: white; }
+        .badge-high { background: #f97316; color: white; }
+        .badge-medium { background: #f59e0b; color: white; }
+        .badge-low { background: #10b981; color: white; }
+
+        /* Charts */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .chart-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Timeline */
+        .timeline-container {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        /* Assignment Section */
+        .assignment-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .assignment-grid {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .assignment-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            gap: 1rem;
+        }
+
+        .assignment-info {
+            flex: 1;
+        }
+
+        .assignment-title {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.25rem;
+        }
+
+        .assignment-meta {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+
+        .org-select {
+            padding: 0.5rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .org-select:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .org-select.assigned {
+            background: #dbeafe;
+            border-color: #3b82f6;
+            font-weight: 600;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #94a3b8;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            background: none;
+            color: #64748b;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color: #3b82f6;
+            border-bottom-color: #3b82f6;
+        }
+
+        .tab:hover {
+            color: #3b82f6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .header-right {
+                justify-content: space-between;
+            }
+            
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Notification Badge */
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            background: #ef4444;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+            animation: pulse-badge 2s infinite;
+        }
+
+        @keyframes pulse-badge {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-shield-halved"></i>
+                    <div class="logo-text">
+                        <h1>مركز القيادة الإنساني</h1>
+                        <p>نظام إدارة الأزمات المدعوم بالذكاء الاصطناعي</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="user-info">
+                    <div class="user-org" id="userOrg">UNRWA</div>
+                    <div class="user-name" id="userName">مسؤول المنظمة</div>
+                </div>
+                <button onclick="refreshDashboard()" class="btn btn-white" id="refreshBtn">
+                    <i class="fas fa-sync"></i> تحديث
+                </button>
+                <button onclick="exportReport()" class="btn btn-white">
+                    <i class="fas fa-file-pdf"></i> تقرير
+                </button>
+                <button onclick="logout()" class="btn btn-danger">
+                    <i class="fas fa-sign-out-alt"></i> خروج
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Stats Cards -->
+        <div class="stats-grid fade-in">
+            <div class="stat-card blue">
+                <div class="stat-info">
+                    <h3 id="totalCount">0</h3>
+                    <p>إجمالي البلاغات</p>
+                </div>
+                <i class="fas fa-users stat-icon"></i>
+            </div>
+
+            <div class="stat-card red">
+                <div class="stat-info">
+                    <h3 id="criticalCount">0</h3>
+                    <p>حالات حرجة</p>
+                </div>
+                <i class="fas fa-exclamation-triangle stat-icon"></i>
+                <div class="notification-badge" id="criticalBadge" style="display: none;">!</div>
+            </div>
+
+            <div class="stat-card purple">
+                <div class="stat-info">
+                    <h3 id="topArea">-</h3>
+                    <p>المنطقة الأكثر تضرراً</p>
+                </div>
+                <i class="fas fa-map-marker-alt stat-icon"></i>
+            </div>
+
+            <div class="stat-card orange">
+                <div class="stat-info">
+                    <h3 id="pendingCount">0</h3>
+                    <p>في انتظار المعالجة</p>
+                </div>
+                <i class="fas fa-clock stat-icon"></i>
+            </div>
+
+            <div class="stat-card green">
+                <div class="stat-info">
+                    <h3 id="avgUrgency">0</h3>
+                    <p>متوسط مستوى الخطورة</p>
+                </div>
+                <i class="fas fa-gauge-high stat-icon"></i>
+            </div>
+        </div>
+
+        <!-- AI Crisis Coordinator -->
+        <div class="ai-section fade-in">
+            <div class="section-header">
+                <div class="section-title">
+                    <i class="fas fa-robot"></i>
+                    منسق الأزمات الذكي
+                    <span class="ai-badge">
+                        <i class="fas fa-sparkles"></i>
+                        Gemini AI
+                    </span>
+                </div>
+            </div>
+            <div id="aiCoordinator">
+                <div class="ai-loading">
+                    <i class="fas fa-spinner"></i>
+                    <p>جاري التحليل الشامل وإعداد خطة العمل...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="timeline-container fade-in">
+            <h3 class="section-title">
+                <i class="fas fa-chart-line"></i>
+                تطور الأزمة - آخر 7 أيام
+            </h3>
+            <canvas id="timelineChart" height="80"></canvas>
+        </div>
+
+        <!-- Task Assignment -->
+        <div class="assignment-section fade-in">
+            <div class="section-header">
+                <h3 class="section-title">
+                    <i class="fas fa-tasks"></i>
+                    تعيين المهام للمنظمات
+                </h3>
+                <button onclick="saveAssignments()" class="btn btn-primary">
+                    <i class="fas fa-save"></i> حفظ التعيينات
+                </button>
+            </div>
+            <div id="assignmentGrid" class="assignment-grid"></div>
+        </div>
+
+        <!-- Detailed Analysis -->
+        <div class="ai-section fade-in">
+            <div class="section-header">
+                <div class="section-title">
+                    <i class="fas fa-brain"></i>
+                    التحليل التفصيلي والتجميعات الذكية
+                </div>
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab('clusters')">التجميعات</button>
+                    <button class="tab" onclick="switchTab('predictions')">التنبؤات</button>
+                    <button class="tab" onclick="switchTab('duplicates')">المكررات</button>
+                </div>
+            </div>
+            
+            <div id="tabContent">
+                <div id="clustersTab">
+                    <div id="aiClusters" class="clusters-container"></div>
+                </div>
+                
+                <div id="predictionsTab" style="display:none;">
+                    <div id="aiPredictions"></div>
+                </div>
+                
+                <div id="duplicatesTab" style="display:none;">
+                    <div id="aiDuplicates"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-grid fade-in">
+            <div class="chart-card">
+                <h3><i class="fas fa-chart-pie"></i> التوزيع حسب الفئة</h3>
+                <canvas id="categoryChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3><i class="fas fa-chart-bar"></i> التوزيع حسب المنطقة</h3>
+                <canvas id="areaChart"></canvas>
+            </div>
+        </div>
+    </main>
+
+    <!-- Supabase Integration -->
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+        
+        // 🔴 استبدل بقيمك
+        const SUPABASE_URL = "https://zrsucnusnsbpcrflsovz.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_4lVEH1uQlGJ3XUXTQUdQZw_BCBg9ELB";
+        
+        window.supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        console.log('✅ Supabase connected');
+    </script>
+
+    <script>
+        // 🔴 ضع Gemini API Key هنا
+        const GEMINI_API_KEY = 'AIzaSyC_-CVndRcXcxh-oeK-XcjwZ9BSOyNOzY0';
+
+        let allSubmissions = [];
+        let currentTab = 'clusters';
+
+        // Check Auth
+        function checkAuth() {
+            const session = localStorage.getItem('authSession');
+            if (!session) {
+                alert('الرجاء تسجيل الدخول أولاً!');
+                window.location.href = 'login.html';
+                return;
+            }
+            const sessionData = JSON.parse(session);
+            if (sessionData.expiresIn < Date.now()) {
+                alert('انتهت صلاحية الجلسة.');
+                localStorage.removeItem('authSession');
+                window.location.href = 'login.html';
+                return;
+            }
+            window.currentUser = sessionData;
+            document.getElementById('userOrg').textContent = sessionData.org;
+            document.getElementById('userName').textContent = sessionData.username;
+        }
+
+        function logout() {
+            if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+                localStorage.removeItem('authSession');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Load Dashboard
+        async function loadDashboard() {
+            try {
+                const { data: submissions, error } = await window.supabase
+                    .from('submissions')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+                
+                if (error) throw error;
+                
+                allSubmissions = submissions;
+                console.log('✅ تم تحميل', submissions.length, 'بلاغ');
+                
+                displayStats(submissions);
+                drawCharts(submissions);
+                drawTimeline(submissions);
+                runAICrisisCoordinator(submissions);
+                loadAssignments(submissions);
+                analyzeClusters(submissions);
+                checkForCriticalAlerts(submissions);
+                
+            } catch (error) {
+                console.error('❌ خطأ في تحميل البيانات:', error);
+                alert('فشل تحميل البيانات: ' + error.message);
+            }
+        }
+
+        function displayStats(submissions) {
+            const totalCount = submissions.length;
+            const criticalCases = submissions.filter(s => s.severity_level >= 4).length;
+            const pendingCases = submissions.filter(s => s.status === 'pending').length;
+            
+            const areaCounts = {};
+            submissions.forEach(s => {
+                const area = s.location.split(' - ')[0];
+                areaCounts[area] = (areaCounts[area] || 0) + 1;
+            });
+            const topArea = Object.keys(areaCounts).sort((a, b) => areaCounts[b] - areaCounts[a])[0] || '-';
+            
+            const avgSeverity = submissions.length > 0
+                ? (submissions.reduce((sum, s) => sum + s.severity_level, 0) / submissions.length).toFixed(1)
+                : 0;
+            
+            document.getElementById('totalCount').textContent = totalCount;
+            document.getElementById('criticalCount').textContent = criticalCases;
+            document.getElementById('topArea').textContent = topArea;
+            document.getElementById('pendingCount').textContent = pendingCases;
+            document.getElementById('avgUrgency').textContent = avgSeverity + '/5';
+            
+            if (criticalCases > 0) {
+                document.getElementById('criticalBadge').style.display = 'flex';
+            }
+        }
+
+        function drawCharts(submissions) {
+            // Category Chart
+            const categoryCounts = {};
+            submissions.forEach(s => {
+                categoryCounts[s.category] = (categoryCounts[s.category] || 0) + 1;
+            });
+
+            if (Object.keys(categoryCounts).length > 0) {
+                new Chart(document.getElementById('categoryChart'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: Object.keys(categoryCounts),
+                        datasets: [{
+                            data: Object.values(categoryCounts),
+                            backgroundColor: ['#ef4444', '#3b82f6', '#f59e0b', '#8b5cf6', '#06b6d4', '#ec4899', '#64748b', '#10b981']
+                        }]
+                    },
+                    options: { 
+                        responsive: true,
+                        plugins: {
+                            legend: { position: 'bottom' }
+                        }
+                    }
+                });
+            }
+
+            // Area Chart
+            const areaCounts = {};
+            submissions.forEach(s => {
+                const area = s.location.split(' - ')[0];
+                areaCounts[area] = (areaCounts[area] || 0) + 1;
+            });
+
+            if (Object.keys(areaCounts).length > 0) {
+                new Chart(document.getElementById('areaChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: Object.keys(areaCounts),
+                        datasets: [{
+                            label: 'عدد البلاغات',
+                            data: Object.values(areaCounts),
+                            backgroundColor: 'rgba(59, 130, 246, 0.7)',
+                            borderColor: '#3b82f6',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: { y: { beginAtZero: true } },
+                        plugins: {
+                            legend: { display: false }
+                        }
+                    }
+                });
+            }
+        }
+
+        function drawTimeline(submissions) {
+            const last7Days = {};
+            const today = new Date();
+            
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date(today);
+                date.setDate(date.getDate() - i);
+                const dateStr = date.toLocaleDateString('ar-EG', { month: 'short', day: 'numeric' });
+                last7Days[dateStr] = 0;
+            }
+            
+            submissions.forEach(s => {
+                const date = new Date(s.created_at);
+                const dateStr = date.toLocaleDateString('ar-EG', { month: 'short', day: 'numeric' });
+                if (last7Days.hasOwnProperty(dateStr)) {
+                    last7Days[dateStr]++;
+                }
+            });
+
+            new Chart(document.getElementById('timelineChart'), {
+                type: 'line',
+                data: {
+                    labels: Object.keys(last7Days),
+                    datasets: [{
+                        label: 'عدد البلاغات اليومية',
+                        data: Object.values(last7Days),
+                        borderColor: '#ef4444',
+                        backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        pointRadius: 5,
+                        pointHoverRadius: 7
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+        }
+
+        // 🤖 AI Crisis Coordinator
+        async function runAICrisisCoordinator(submissions) {
+            const coordinatorDiv = document.getElementById('aiCoordinator');
+            
+            if (submissions.length === 0) {
+                coordinatorDiv.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><p>لا توجد بلاغات للتحليل</p></div>';
+                return;
+            }
+
+            try {
+                const summaryData = submissions.slice(0, 30).map(s => ({
+                    title: s.title,
+                    category: s.category,
+                    location: s.location,
+                    severity: s.severity_level,
+                    status: s.status
+                }));
+
+                const prompt = `أنت منسق أزمات إنسانية ذكي. حلل البلاغات التالية وأعطني:
+
+**1. الأولوية القصوى** (أهم 3 بلاغات تحتاج تدخل فوري)
+**2. خطة العمل** (خطوات محددة لكل منظمة: UNRWA, WHO, UNICEF)
+**3. الموارد المطلوبة** (قائمة دقيقة بما يجب توفيره)
+**4. تحذير خلال 24 ساعة** (مخاطر متوقعة)
+
+البلاغات (${submissions.length}):
+${JSON.stringify(summaryData, null, 2)}
+
+أجب بالعربية بشكل مختصر ومنظم مع أيقونات.`;
+
+                const response = await fetch(
+                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`,
+                    {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: prompt }] }],
+                            generationConfig: { temperature: 0.7, maxOutputTokens: 1500 }
+                        })
+                    }
+                );
+
+                if (!response.ok) throw new Error('فشل الاتصال بـ Gemini AI');
+
+                const data = await response.json();
+                const analysis = data.candidates[0].content.parts[0].text;
+
+                displayCoordinatorAnalysis(analysis);
+
+            } catch (error) {
+                console.error('❌ خطأ في التحليل:', error);
+                coordinatorDiv.innerHTML = `
+                    <div class="insight-card" style="border-color: #ef4444;">
+                        <h4 style="color: #ef4444;"><i class="fas fa-exclamation-triangle"></i> فشل التحليل الذكي</h4>
+                        <p>${error.message}</p>
+                        <button onclick="useBasicCoordinator()" class="btn btn-secondary" style="margin-top: 1rem;">
+                            استخدام التحليل الأساسي
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function displayCoordinatorAnalysis(analysis) {
+            const coordinatorDiv = document.getElementById('aiCoordinator');
+            
+            const sections = analysis.split(/\*\*\d\./);
+            let html = '';
+            
+            sections.forEach((section, index) => {
+                if (section.trim()) {
+                    const lines = section.split('\n').filter(l => l.trim());
+                    const title = lines[0].replace(/\*\*/g, '').replace(/:/g, '').trim();
+                    const content = lines.slice(1).join('\n');
+                    
+                    let icon = 'fa-info-circle';
+                    let color = '#3b82f6';
+                    
+                    if (title.includes('أولوية') || title.includes('القصوى')) {
+                        icon = 'fa-exclamation-triangle';
+                        color = '#ef4444';
+                    } else if (title.includes('خطة') || title.includes('العمل')) {
+                        icon = 'fa-clipboard-list';
+                        color = '#8b5cf6';
+                    } else if (title.includes('موارد') || title.includes('المطلوبة')) {
+                        icon = 'fa-box';
+                        color = '#f59e0b';
+                    } else if (title.includes('تحذير') || title.includes('24')) {
+                        icon = 'fa-triangle-exclamation';
+                        color = '#dc2626';
+                    }
+                    
+                    html += `
+                        <div class="insight-card">
+                            <h4 style="color: ${color};">
+                                <i class="fas ${icon}"></i>
+                                ${title}
+                            </h4>
+                            <p>${content.replace(/\*/g, '').replace(/\n/g, '<br>')}</p>
+                        </div>
+                    `;
+                }
+            });
+            
+            coordinatorDiv.innerHTML = html;
+        }
+
+        function useBasicCoordinator() {
+            const critical = allSubmissions.filter(s => s.severity_level >= 4).slice(0, 3);
+            const pending = allSubmissions.filter(s => s.status === 'pending');
+            
+            let html = `
+                <div class="insight-card">
+                    <h4 style="color: #ef4444;"><i class="fas fa-exclamation-triangle"></i> الأولوية القصوى</h4>
+                    <ul>
+                        ${critical.map(s => `<li>${s.title} - ${s.location} (خطورة ${s.severity_level}/5)</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div class="insight-card">
+                    <h4 style="color: #8b5cf6;"><i class="fas fa-clipboard-list"></i> خطة العمل</h4>
+                    <p>• UNRWA: معالجة ${pending.length} بلاغ قيد الانتظار<br>
+                    • WHO: التركيز على البلاغات الصحية الحرجة<br>
+                    • UNICEF: دعم حالات الأطفال والعائلات</p>
+                </div>
+            `;
+            
+            document.getElementById('aiCoordinator').innerHTML = html;
+        }
+
+        // Clusters Analysis
+        async function analyzeClusters(submissions) {
+            const clustersDiv = document.getElementById('aiClusters');
+            clustersDiv.innerHTML = '<div class="ai-loading"><i class="fas fa-spinner"></i><p>جاري تحليل التجميعات...</p></div>';
+            
+            try {
+                const summaryData = submissions.slice(0, 50).map(s => ({
+                    title: s.title,
+                    category: s.category,
+                    location: s.location,
+                    severity: s.severity_level
+                }));
+
+                const prompt = `حلل هذه البلاغات واستخرج التجميعات المتشابهة. لكل مجموعة أعطني:
+- العنوان
+- عدد البلاغات
+- المنطقة المشتركة
+- مستوى الخطورة
+- ملخص بسطر واحد
+
+البلاغات:
+${JSON.stringify(summaryData, null, 2)}
+
+أجب بصيغة JSON array:
+[{"title": "...", "count": 5, "location": "...", "severity": 4, "summary": "..."}]`;
+
+                const response = await fetch(
+                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`,
+                    {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: prompt }] }],
+                            generationConfig: { temperature: 0.5, maxOutputTokens: 2000 }
+                        })
+                    }
+                );
+
+                const data = await response.json();
+                let clusters = data.candidates[0].content.parts[0].text;
+                
+                // Extract JSON from markdown code blocks if present
+                clusters = clusters.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+                clusters = JSON.parse(clusters);
+
+                displayClusters(clusters);
+
+            } catch (error) {
+                console.error('❌ خطأ في التجميعات:', error);
+                useBasicClusters();
+            }
+        }
+
+        function displayClusters(clusters) {
+            const clustersDiv = document.getElementById('aiClusters');
+            
+            let html = clusters.map(cluster => {
+                const levelClass = cluster.severity >= 4 ? 'critical' : cluster.severity >= 3 ? 'high' : 'medium';
+                const badge = cluster.severity >= 4 ? 'badge-critical' : cluster.severity >= 3 ? 'badge-high' : 'badge-medium';
+                
+                return `
+                    <div class="cluster-group ${levelClass}">
+                        <div class="cluster-header">
+                            <div class="cluster-title">${cluster.title}</div>
+                            <span class="badge ${badge}">${cluster.severity}/5</span>
+                        </div>
+                        <div class="cluster-stats">
+                            <span><i class="fas fa-users"></i> ${cluster.count} بلاغ</span>
+                            <span><i class="fas fa-map-marker-alt"></i> ${cluster.location}</span>
+                        </div>
+                        <div class="cluster-summary">
+                            <i class="fas fa-lightbulb"></i> ${cluster.summary}
+                        </div>
+                        <div class="cluster-actions">
+                            <button class="btn btn-primary btn-sm" onclick="assignCluster('${cluster.title}')">
+                                <i class="fas fa-user-check"></i> تعيين لمنظمة
+                            </button>
+                            <button class="btn btn-secondary btn-sm" onclick="markAsHandled('${cluster.title}')">
+                                <i class="fas fa-check"></i> تم المعالجة
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            clustersDiv.innerHTML = html;
+        }
+
+        function useBasicClusters() {
+            const clusters = {};
+            
+            allSubmissions.forEach(sub => {
+                const key = `${sub.category}-${sub.location.split(' - ')[0]}`;
+                if (!clusters[key]) {
+                    clusters[key] = {
+                        title: sub.title,
+                        category: sub.category,
+                        location: sub.location.split(' - ')[0],
+                        count: 0,
+                        totalSeverity: 0,
+                        items: []
+                    };
+                }
+                clusters[key].count++;
+                clusters[key].totalSeverity += sub.severity_level;
+                clusters[key].items.push(sub);
+            });
+
+            const clustersArray = Object.values(clusters)
+                .map(cluster => ({
+                    title: `${cluster.category} في ${cluster.location}`,
+                    count: cluster.count,
+                    location: cluster.location,
+                    severity: (cluster.totalSeverity / cluster.count).toFixed(1),
+                    summary: `تم رصد ${cluster.count} بلاغ متشابه حول ${cluster.category} في منطقة ${cluster.location}`
+                }))
+                .sort((a, b) => b.severity - a.severity)
+                .slice(0, 10);
+
+            displayClusters(clustersArray);
+        }
+
+        // Task Assignment
+        function loadAssignments(submissions) {
+            const assignmentGrid = document.getElementById('assignmentGrid');
+            
+            const unassigned = submissions.filter(s => !s.assigned_to || s.assigned_to === null);
+            
+            if (unassigned.length === 0) {
+                assignmentGrid.innerHTML = '<div class="empty-state"><i class="fas fa-check-circle"></i><p>تم تعيين جميع البلاغات</p></div>';
+                return;
+            }
+            
+            let html = unassigned.slice(0, 20).map(sub => `
+                <div class="assignment-item">
+                    <div class="assignment-info">
+                        <div class="assignment-title">${sub.title}</div>
+                        <div class="assignment-meta">
+                            ${sub.category} • ${sub.location} • خطورة ${sub.severity_level}/5
+                        </div>
+                    </div>
+                    <select class="org-select" data-id="${sub.id}" onchange="assignOrg(${sub.id}, this.value)">
+                        <option value="">اختر منظمة</option>
+                        <option value="UNRWA">UNRWA</option>
+                        <option value="WHO">WHO</option>
+                        <option value="UNICEF">UNICEF</option>
+                        <option value="WFP">WFP</option>
+                        <option value="ICRC">ICRC</option>
+                    </select>
+                </div>
+            `).join('');
+            
+            assignmentGrid.innerHTML = html;
+        }
+
+        async function assignOrg(submissionId, org) {
+            if (!org) return;
+            
+            try {
+                await window.supabase
+                    .from('submissions')
+                    .update({ 
+                        assigned_to: org,
+                        status: 'in_progress',
+                        assigned_at: new Date().toISOString()
+                    })
+                    .eq('id', submissionId);
+                
+                const select = document.querySelector(`select[data-id="${submissionId}"]`);
+                select.classList.add('assigned');
+                
+                // Send notification
+                sendNotification(org, submissionId);
+                
+                console.log(`✅ تم تعيين البلاغ #${submissionId} لـ ${org}`);
+                
+            } catch (error) {
+                console.error('❌ خطأ في التعيين:', error);
+                alert('فشل التعيين: ' + error.message);
+            }
+        }
+
+        async function saveAssignments() {
+            alert('✅ تم حفظ جميع التعيينات بنجاح!');
+            await loadDashboard();
+        }
+
+        function sendNotification(org, submissionId) {
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification(`تم تعيين مهمة جديدة لـ ${org}`, {
+                    body: `تم تعيين البلاغ #${submissionId} لمنظمتك`,
+                    icon: '/icon.png',
+                    tag: 'assignment'
+                });
+            }
+        }
+
+        // Critical Alerts
+        function checkForCriticalAlerts(submissions) {
+            const critical = submissions.filter(s => 
+                s.severity_level >= 4 && 
+                s.status === 'pending' &&
+                new Date(s.created_at) > new Date(Date.now() - 60*60*1000) // Last hour
+            );
+            
+            if (critical.length > 0) {
+                const coordinatorDiv = document.getElementById('aiCoordinator');
+                const alertHTML = `
+                    <div class="crisis-alert">
+                        <div class="crisis-alert-icon">
+                            <i class="fas fa-siren-on"></i>
+                        </div>
+                        <div class="crisis-alert-content">
+                            <h4>🚨 تنبيه: ${critical.length} حالة طارئة جديدة</h4>
+                            <p>تم رصد ${critical.length} بلاغ حرج خلال الساعة الماضية يحتاج تدخل فوري.</p>
+                        </div>
+                    </div>
+                `;
+                coordinatorDiv.insertAdjacentHTML('afterbegin', alertHTML);
+                
+                // Request notification permission
+                if ('Notification' in window && Notification.permission === 'default') {
+                    Notification.requestPermission();
+                }
+            }
+        }
+
+        // Tabs
+        function switchTab(tab) {
+            currentTab = tab;
+            
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.getElementById('clustersTab').style.display = tab === 'clusters' ? 'block' : 'none';
+            document.getElementById('predictionsTab').style.display = tab === 'predictions' ? 'block' : 'none';
+            document.getElementById('duplicatesTab').style.display = tab === 'duplicates' ? 'block' : 'none';
+            
+            if (tab === 'predictions') {
+                analyzePredictions();
+            } else if (tab === 'duplicates') {
+                analyzeDuplicates();
+            }
+        }
+
+        async function analyzePredictions() {
+            const predictionsDiv = document.getElementById('aiPredictions');
+            predictionsDiv.innerHTML = '<div class="ai-loading"><i class="fas fa-spinner"></i><p>جاري التنبؤ بتطور الأزمة...</p></div>';
+            
+            try {
+                const last7Days = allSubmissions.filter(s => 
+                    new Date(s.created_at) > new Date(Date.now() - 7*24*60*60*1000)
+                );
+
+                const prompt = `بناءً على البلاغات الـ 7 أيام الماضية، توقع:
+1. أي فئة ستتفاقم خلال 3 أيام؟
+2. أي منطقة معرضة لخطر أكبر؟
+3. ما الموارد التي يجب تجهيزها؟
+
+البيانات:
+${JSON.stringify(last7Days.map(s => ({category: s.category, location: s.location, severity: s.severity_level})))}
+
+أجب بالعربية بشكل مختصر.`;
+
+                const response = await fetch(
+                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`,
+                    {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: prompt }] }]
+                        })
+                    }
+                );
+
+                const data = await response.json();
+                const prediction = data.candidates[0].content.parts[0].text;
+
+                predictionsDiv.innerHTML = `
+                    <div class="insight-card">
+                        <h4><i class="fas fa-crystal-ball"></i> التنبؤ بتطور الأزمة</h4>
+                        <p>${prediction.replace(/\n/g, '<br>')}</p>
+                    </div>
+                `;
+
+            } catch (error) {
+                predictionsDiv.innerHTML = '<div class="empty-state"><i class="fas fa-times"></i><p>فشل التنبؤ</p></div>';
+            }
+        }
+
+        async function analyzeDuplicates() {
+            const duplicatesDiv = document.getElementById('aiDuplicates');
+            duplicatesDiv.innerHTML = '<div class="ai-loading"><i class="fas fa-spinner"></i><p>جاري البحث عن البلاغات المكررة...</p></div>';
+            
+            // Basic duplicate detection
+            const duplicates = [];
+            const checked = new Set();
+            
+            allSubmissions.forEach((sub1, i) => {
+                if (checked.has(i)) return;
+                
+                const similar = [];
+                allSubmissions.forEach((sub2, j) => {
+                    if (i !== j && !checked.has(j)) {
+                        const similarity = calculateSimilarity(sub1, sub2);
+                        if (similarity > 0.7) {
+                            similar.push(sub2);
+                            checked.add(j);
+                        }
+                    }
+                });
+                
+                if (similar.length > 0) {
+                    duplicates.push({
+                        main: sub1,
+                        similar: similar
+                    });
+                    checked.add(i);
+                }
+            });
+
+            if (duplicates.length === 0) {
+                duplicatesDiv.innerHTML = '<div class="empty-state"><i class="fas fa-check-circle"></i><p>لا توجد بلاغات مكررة</p></div>';
+                return;
+            }
+
+            let html = duplicates.map(dup => `
+                <div class="cluster-group medium">
+                    <div class="cluster-header">
+                        <div class="cluster-title">${dup.main.title}</div>
+                        <span class="badge badge-medium">${dup.similar.length + 1} متشابه</span>
+                    </div>
+                    <div class="cluster-stats">
+                        <span><i class="fas fa-map-marker-alt"></i> ${dup.main.location}</span>
+                        <span><i class="fas fa-layer-group"></i> ${dup.main.category}</span>
+                    </div>
+                    <div class="cluster-summary">
+                        <i class="fas fa-info-circle"></i> 
+                        تم رصد ${dup.similar.length} بلاغ مشابه لهذا البلاغ. يُنصح بدمجهم في حالة واحدة.
+                    </div>
+                </div>
+            `).join('');
+
+            duplicatesDiv.innerHTML = html;
+        }
+
+        function calculateSimilarity(sub1, sub2) {
+            let score = 0;
+            
+            if (sub1.category === sub2.category) score += 0.3;
+            if (sub1.location.split(' - ')[0] === sub2.location.split(' - ')[0]) score += 0.3;
+            if (Math.abs(sub1.severity_level - sub2.severity_level) <= 1) score += 0.2;
+            
+            const words1 = sub1.title.split(' ');
+            const words2 = sub2.title.split(' ');
+            const commonWords = words1.filter(w => words2.includes(w)).length;
+            score += (commonWords / Math.max(words1.length, words2.length)) * 0.2;
+            
+            return score;
+        }
+
+        // Export Report
+        async function exportReport() {
+            try {
+                const report = `
+تقرير البلاغات الإنسانية
+التاريخ: ${new Date().toLocaleDateString('ar-EG')}
+
+📊 الإحصائيات:
+- إجمالي البلاغات: ${allSubmissions.length}
+- حالات حرجة: ${allSubmissions.filter(s => s.severity_level >= 4).length}
+- في انتظار المعالجة: ${allSubmissions.filter(s => s.status === 'pending').length}
+
+${allSubmissions.slice(0, 50).map((s, i) => `
+${i+1}. ${s.title}
+   الفئة: ${s.category}
+   الموقع: ${s.location}
+   الخطورة: ${s.severity_level}/5
+   الحالة: ${s.status}
+   التاريخ: ${new Date(s.created_at).toLocaleString('ar-EG')}
+`).join('\n')}
+                `.trim();
+
+                const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `تقرير-${Date.now()}.txt`;
+                link.click();
+                
+                alert('✅ تم تصدير التقرير بنجاح!');
+                
+            } catch (error) {
+                console.error('❌ خطأ في التصدير:', error);
+                alert('فشل التصدير: ' + error.message);
+            }
+        }
+
+        function refreshDashboard() {
+            const btn = document.getElementById('refreshBtn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري التحديث...';
+            btn.disabled = true;
+            
+            loadDashboard().finally(() => {
+                btn.innerHTML = '<i class="fas fa-sync"></i> تحديث';
+                btn.disabled = false;
+            });
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            loadDashboard();
+            
+            // Request notification permission
+            if ('Notification' in window && Notification.permission === 'default') {
+                Notification.requestPermission();
+            }
+        });
+    </script>
+</body>
+</html>
